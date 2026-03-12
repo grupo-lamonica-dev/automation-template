@@ -2,7 +2,7 @@
 # Run this script from the automation-template directory after running `gh auth login`
 
 Write-Host "Creating automation-template repository on GitHub..."
-gh repo create automation-template --public --source=. --description "Automation template for AI agents and workflows" --push
+gh repo create grupo-lamonica-dev/automation-template --public --source=. --description "Automation template for AI agents and workflows" --push
 
 Write-Host "Creating GitHub labels..."
 gh label create automation --color FF5733 --force
@@ -24,11 +24,11 @@ git branch -M main
 git push -u origin main
 
 Write-Host "Marking as template repository..."
-gh repo edit --template
+gh repo edit grupo-lamonica-dev/automation-template --template
 
 Write-Host "Creating automation-playbook repository..."
 cd ..
-gh repo create automation-playbook --public --clone
+gh repo create grupo-lamonica-dev/automation-playbook --public --clone
 cd automation-playbook
 mkdir architecture, best-practices, prompts, checklists -ErrorAction SilentlyContinue
 New-Item -ItemType File README.md -ErrorAction SilentlyContinue
